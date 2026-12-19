@@ -1,91 +1,276 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Practical formulas behind Pokemon damage rolls, Dyson Sphere Program ratios, Roblox WFL checks, and browser-based WebGL PC specs testing.">
+  <meta name="keywords" content="gaming calculator formulas, pokemon damage formula gen 9, dyson sphere program ratio math, browser WebGL hardware check, Astro React static game tools">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Open Gaming Math &amp; Browser Calculator Reference (2026)">
+  <meta property="og:description" content="Practical formulas behind Pokemon damage rolls, Dyson Sphere Program ratios, Roblox WFL checks, and browser-based WebGL PC specs testing.">
   <title>Open Gaming Math &amp; Browser Calculator Reference (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light;
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.7;
-      color: #202938;
-      background: #f7f8fa;
+      color-scheme: dark;
+      --bg: #080e1a;
+      --surface: #101a2b;
+      --surface-2: #142238;
+      --surface-3: #1a2b43;
+      --text: #e8eef8;
+      --muted: #9aaac0;
+      --line: rgba(165, 188, 220, .15);
+      --accent: #65e0c2;
+      --accent-2: #7aa7ff;
+      --code: #08111f;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .28);
+      font-family: "DM Sans", sans-serif;
+      scroll-behavior: smooth;
+      scroll-padding-top: 28px;
     }
+    * { box-sizing: border-box; }
     body {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 32px 22px 64px;
-      background: #fff;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% -10%, rgba(51, 119, 177, .23), transparent 38rem),
+        radial-gradient(ellipse at 100% 10%, rgba(48, 181, 157, .12), transparent 34rem),
+        var(--bg);
+      font-size: 16px;
+      line-height: 1.78;
     }
-    h1, h2, h3, h4 {
-      line-height: 1.3;
-      color: #172033;
-      margin-top: 1.8em;
+    a { color: var(--accent); text-decoration-color: rgba(101, 224, 194, .42); text-underline-offset: 3px; }
+    a:hover { color: #a2f6e2; text-decoration-color: currentColor; }
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 14, 26, .78);
+      backdrop-filter: blur(16px);
     }
-    h1:first-child, h2:first-child { margin-top: 0; }
-    p, li { overflow-wrap: anywhere; }
-    a { color: #1769aa; }
-    pre {
-      overflow-x: auto;
-      padding: 16px;
-      border-radius: 8px;
-      background: #f1f3f6;
-      line-height: 1.5;
+    .topbar-inner {
+      max-width: 1240px; margin: auto; padding: 17px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
-    code {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.92em;
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--text); text-decoration: none;
+      font: 800 14px/1.2 "Manrope", sans-serif; letter-spacing: -.02em;
     }
-    p code, li code {
-      padding: 2px 4px;
-      border-radius: 4px;
-      background: #f1f3f6;
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 11px; color: #07131c;
+      background: linear-gradient(135deg, var(--accent), #8bb7ff);
+      font-weight: 800; box-shadow: 0 6px 22px rgba(101, 224, 194, .2);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      display: block;
-      overflow-x: auto;
+    .top-note {
+      color: var(--muted); font: 500 11px/1.3 "DM Mono", monospace;
+      letter-spacing: .09em; text-transform: uppercase;
     }
-    th, td {
-      border: 1px solid #d7dce3;
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
+    .hero {
+      max-width: 1240px; margin: 0 auto; padding: 76px 28px 48px;
     }
-    th { background: #f1f3f6; }
-    blockquote {
-      margin-left: 0;
-      padding-left: 16px;
-      border-left: 3px solid #cbd5e1;
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--accent); font: 500 11px/1.4 "DM Mono", monospace;
+      letter-spacing: .14em; text-transform: uppercase;
     }
-    @media (max-width: 600px) {
-      body { padding: 22px 15px 44px; }
-      pre { font-size: 13px; }
+    .eyebrow::before {
+      content: ""; width: 25px; height: 1px; background: var(--accent);
+    }
+    .hero h1 {
+      max-width: 900px; margin: 19px 0 18px;
+      font: 800 clamp(2.5rem, 6vw, 5rem)/1.06 "Manrope", sans-serif;
+      letter-spacing: -.065em;
+      background: linear-gradient(110deg, #f4f8ff 12%, #a9c5e9 58%, #6fe4c6 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p {
+      max-width: 760px; margin: 0; color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.16rem); line-height: 1.8;
+    }
+    .hero-rule {
+      width: 100%; height: 1px; margin-top: 42px;
+      background: linear-gradient(90deg, var(--accent), rgba(122,167,255,.25), transparent);
+    }
+    .layout {
+      max-width: 1240px; margin: 0 auto; padding: 0 28px 90px;
+      display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 42px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky; top: 24px; max-height: calc(100vh - 48px);
+      overflow: auto; padding: 19px 15px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: rgba(16, 26, 43, .78); box-shadow: var(--shadow);
+    }
+    .sidebar-label {
+      margin: 0 0 12px 8px; color: var(--muted);
+      font: 500 10px/1.4 "DM Mono", monospace;
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    .toc-link {
+      display: block; padding: 7px 9px; border-radius: 7px;
+      color: #b7c5d8; font-size: 12px; line-height: 1.45;
+      text-decoration: none; transition: .18s ease;
+    }
+    .toc-link:hover { color: var(--accent); background: rgba(101,224,194,.07); }
+    .toc-link.level-2 { padding-left: 18px; color: #91a4bc; }
+    .toc-link.level-3 { padding-left: 27px; color: #8094ad; }
+    main {
+      min-width: 0; padding: clamp(25px, 4vw, 54px);
+      border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(155deg, rgba(18, 30, 49, .98), rgba(13, 22, 37, .98));
+      box-shadow: var(--shadow);
+    }
+    main > p:first-child {
+      margin-top: 0; color: #dce8f8;
+      font: 700 clamp(1.2rem, 2.3vw, 1.65rem)/1.4 "Manrope", sans-serif;
+      letter-spacing: -.025em;
+    }
+    main h1 {
+      margin: 3.2em 0 1em; padding-top: .7em;
+      border-top: 1px solid var(--line);
+      font: 800 clamp(1.8rem, 3.5vw, 2.6rem)/1.2 "Manrope", sans-serif;
+      letter-spacing: -.045em; color: #f1f6ff;
+    }
+    main h2 {
+      margin: 2.6em 0 .8em; padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font: 700 clamp(1.35rem, 2.5vw, 1.8rem)/1.3 "Manrope", sans-serif;
+      letter-spacing: -.035em; color: #dceaff;
+    }
+    main h3 {
+      margin: 2.1em 0 .7em;
+      font: 700 1.2rem/1.4 "Manrope", sans-serif; color: #c9d9ef;
+    }
+    main p { margin: 1.15em 0; color: #bdcadd; }
+    main strong { color: #f0f5ff; font-weight: 700; }
+    main em { color: #d5e3f4; }
+    main ul, main ol { padding-left: 1.5em; color: #bdcadd; }
+    main li { margin: .45em 0; padding-left: .15em; }
+    main li::marker { color: var(--accent); }
+    main code {
+      padding: .14em .38em; border: 1px solid rgba(133,163,201,.16);
+      border-radius: 5px; background: rgba(5, 12, 23, .6);
+      color: #a7e9dc; font: .88em "DM Mono", monospace;
+      overflow-wrap: anywhere;
+    }
+    main pre {
+      margin: 1.5em 0; padding: 22px;
+      overflow-x: auto; border: 1px solid rgba(122,167,255,.16);
+      border-radius: 13px; background: var(--code);
+      box-shadow: inset 0 1px rgba(255,255,255,.025);
+    }
+    main pre code {
+      padding: 0; border: 0; border-radius: 0; background: transparent;
+      color: #c1d5ee; font: 13px/1.75 "DM Mono", monospace;
+      white-space: pre;
+    }
+    main blockquote {
+      margin: 1.5em 0; padding: 5px 20px;
+      border-left: 3px solid var(--accent); background: rgba(101,224,194,.05);
+    }
+    main table {
+      width: 100%; margin: 1.6em 0; border-collapse: separate;
+      border-spacing: 0; overflow: hidden; border: 1px solid var(--line);
+      border-radius: 12px; font-size: .9rem;
+    }
+    main th, main td {
+      padding: 13px 14px; border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line); text-align: left; vertical-align: top;
+    }
+    main th { color: #eaf3ff; background: #1a2b43; font-weight: 700; }
+    main td { color: #bdcadd; background: rgba(7,15,27,.28); }
+    main tr:last-child td { border-bottom: 0; }
+    main th:last-child, main td:last-child { border-right: 0; }
+    .footer {
+      max-width: 1240px; margin: 0 auto; padding: 0 28px 34px;
+      color: #70839d; font: 11px/1.6 "DM Mono", monospace;
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; gap: 20px; }
+      .sidebar { position: static; max-height: none; }
+      .sidebar nav { columns: 2; column-gap: 12px; }
+      .toc-link { break-inside: avoid; }
+      .hero { padding-top: 55px; }
+    }
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 13px 17px; }
+      .top-note { display: none; }
+      .hero { padding: 48px 18px 30px; }
+      .layout { padding: 0 12px 50px; }
+      main { padding: 23px 18px; border-radius: 15px; }
+      .sidebar { padding: 14px 10px; }
+      .sidebar nav { columns: 1; }
+      main pre { padding: 15px; margin-left: -5px; margin-right: -5px; }
+      main table { display: block; overflow-x: auto; white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-<p><strong>Open Gaming Math &amp; Browser Calculator Reference (2026)</strong></p>
-<h2>Publishing Kit Box</h2>
-<ul>
-<li><strong>Platform:</strong> GitHub Pages (DA 96 — Dofollow static site hosting)</li>
-<li><strong>Suggested Repo / Site Title:</strong> Open Gaming Math &amp; Browser Calculator Reference (2026)</li>
-<li><strong>Suggested Path / Slug:</strong> <code>gaming-math-reference</code></li>
-<li><strong>Meta Description (155 chars):</strong> Practical formulas behind Pokemon damage rolls, Dyson Sphere Program ratios, Roblox WFL checks, and browser-based WebGL PC specs testing.</li>
-<li><strong>Target Keywords:</strong> gaming calculator formulas, pokemon damage formula gen 9, dyson sphere program ratio math, browser WebGL hardware check, Astro React static game tools</li>
-<li><strong>Recommended Anchor Text:</strong> GamingCalculators, Pokemon Type &amp; Damage Calculator, browser-based gaming utilities</li>
-</ul>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://gamingcalculators.com/">
+        <span class="brand-mark">GC</span>
+        <span>GamingCalculators</span>
+      </a>
+      <span class="top-note">Technical reference · 2026</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Open technical reference</span>
+    <h1>Open Gaming Math &amp; Browser Calculator Reference (2026)</h1>
+    <p>Inside Browser-Based Gaming Calculators: Formulas, Data Pipelines &amp; Zero-Login Architecture</p>
+    <div class="hero-rule"></div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">In this reference</p>
+      <nav aria-label="Table of contents">
+        <a class="toc-link level-1" href="#competitive-pokemon-math-gen-6-9-tera-types-pokeround">Competitive Pokemon Math (Gen 6–9, Tera Types &amp; pokeRound)</a>
+<a class="toc-link level-2" href="#the-4-096-step-chained-multiplier-and-pokeround">The 4,096-Step Chained Multiplier and pokeRound</a>
+<a class="toc-link level-2" href="#tera-stab-logic-and-defensive-immunities">Tera STAB Logic and Defensive Immunities</a>
+<a class="toc-link level-2" href="#4-move-offensive-coverage-combinations">4-Move Offensive Coverage Combinations</a>
+<a class="toc-link level-2" href="#gen-9-capture-mechanics-critical-captures">Gen 9 Capture Mechanics &amp; Critical Captures</a>
+<a class="toc-link level-1" href="#automation-economy-ratios-dsp-proliferators-stardew-1-6-roblox-value-multipliers">Automation &amp; Economy Ratios (DSP Proliferators, Stardew 1.6 &amp; Roblox Value Multipliers)</a>
+<a class="toc-link level-2" href="#dyson-sphere-program-proliferator-mk-i-iii-optimization">Dyson Sphere Program: Proliferator Mk.I–III Optimization</a>
+<a class="toc-link level-2" href="#stardew-valley-1-6-artisan-value-vs-time-decay-economics">Stardew Valley 1.6: Artisan Value vs Time-Decay Economics</a>
+<a class="toc-link level-3" href="#roblox-value-multipliers-and-fairness-checks">Roblox Value Multipliers and Fairness Checks</a>
+<a class="toc-link level-3" href="#murder-mystery-2-mm2-stability-scoring">Murder Mystery 2 (MM2) Stability Scoring</a>
+<a class="toc-link level-3" href="#blox-fruits-anti-exploit-guardrails">Blox Fruits Anti-Exploit Guardrails</a>
+<a class="toc-link level-3" href="#steal-an-egg-multipliers">Steal an Egg Multipliers</a>
+<a class="toc-link level-1" href="#zero-download-hardware-detection-string-validation">Zero-Download Hardware Detection &amp; String Validation</a>
+<a class="toc-link level-2" href="#webgl-gpu-and-concurrency-introspection">WebGL GPU and Concurrency Introspection</a>
+<a class="toc-link level-2" href="#client-side-gamertag-validation-engines">Client-Side Gamertag Validation Engines</a>
+<a class="toc-link level-1" href="#static-first-architecture-for-fast-game-databases-astro-react-19-islands-edge-r2-cdn">Static-First Architecture for Fast Game Databases (Astro + React 19 Islands + Edge R2 CDN)</a>
+<a class="toc-link level-2" href="#static-architecture-implementation">Static Architecture Implementation</a>
+<a class="toc-link level-1" href="#comprehensive-game-systems-calculation-reference">Comprehensive Game Systems Calculation Reference</a>
+<a class="toc-link level-1" href="#quick-integration-checklist-for-game-tool-builders">Quick Integration Checklist for Game Tool Builders</a>
+<a class="toc-link level-1" href="#frequently-asked-questions">Frequently Asked Questions</a>
+<a class="toc-link level-2" href="#why-do-browser-based-pok-mon-calculators-sometimes-disagree-with-pure-math-calculations">Why do browser-based Pokémon calculators sometimes disagree with pure math calculations?</a>
+<a class="toc-link level-2" href="#how-does-dyson-sphere-program-s-proliferator-mk-iii-extra-products-create-free-resources">How does Dyson Sphere Program&#x27;s Proliferator Mk.III Extra Products create free resources?</a>
+<a class="toc-link level-2" href="#what-is-the-advantage-of-using-webgl-for-system-requirement-checks-over-desktop-client-downloads">What is the advantage of using WebGL for system requirement checks over desktop client downloads?</a>
+<a class="toc-link level-2" href="#why-does-a-40-value-cap-exist-in-trading-systems-like-blox-fruits">Why does a 40% value cap exist in trading systems like Blox Fruits?</a>
+      </nav>
+    </aside>
+    <main>
+      <p><strong>Open Gaming Math &amp; Browser Calculator Reference (2026)</strong></p>
 <p><strong>Inside Browser-Based Gaming Calculators: Formulas, Data Pipelines &amp; Zero-Login Architecture</strong></p>
 <p>Competitive multiplayer meta shifts, high-throughput factory sims, and volatile player trading hubs share a single operational constraint: real-time decision-making requires deterministic arithmetic, not intuition. When a competitive Pokémon match hinges on whether a Choice Specs Tera Blast secures an OHKO through screens, or when an interstellar factory in <em>Dyson Sphere Program</em> deadlocks due to fractional belts, guessing guarantees failure.</p>
 <p>Historically, gaming communities solved this problem with bloated spreadsheets, ad-saturated wikis, or desktop applications wrapped in questionable <code>.exe</code> installers. These solutions fail on smartphones, introduce unacceptable latency during active gameplay, and risk player account security.</p>
 <p>Modern web standards enable a superior paradigm. By pairing sub-millisecond edge hosting with static component hydration, browser-based gaming utilities execute deep simulation pipelines entirely on the client. Leading this standard, <a href="https://gamingcalculators.com/">GamingCalculators</a> coordinates 22 interactive tool hubs spanning 6,548+ verified game entities, supporting 9 languages and 19 integrated game wikis. Engineered on Astro SSG, React 19 client islands, TypeScript, and Tailwind CSS delivered across Cloudflare Workers Static Assets and an R2 CDN, the platform achieves zero-login, instant-response calculations without transmitting user state to remote servers.</p>
 <p>This technical documentation codifies the underlying computational mechanics, discrete formulas, and edge architectures powering modern browser gaming tools.</p>
-<h1>Competitive Pokemon Math (Gen 6–9, Tera Types &amp; pokeRound)</h1>
+<h1 id="competitive-pokemon-math-gen-6-9-tera-types-amp-pokeround">Competitive Pokemon Math (Gen 6–9, Tera Types &amp; pokeRound)</h1>
 <p>Damage calculation in modern Pokémon generations (Gen 6 through Gen 9 Scarlet &amp; Violet) diverges significantly from standard floating-point mathematics. The official engine operates on 32-bit integer registers, utilizing a specialized truncation step known informally across competitive simulation engineering as <code>pokeRound</code>.</p>
-<h2>The 4,096-Step Chained Multiplier and pokeRound</h2>
+<h2 id="the-4-096-step-chained-multiplier-and-pokeround">The 4,096-Step Chained Multiplier and pokeRound</h2>
 <p>Standard multiplication rounding does not apply. Instead, damage modifiers are calculated as 16-bit rational numbers normalized to a denominator of 4,096.</p>
 <pre><code>pokeRound(val, mult):
     result = (val * mult) / 4096
@@ -102,7 +287,7 @@ Mod3 = pokeRound(Mod2, CriticalModifier)
 RandomDamage = floor(Mod3 * (85 to 100) / 100)
 FinalDamage = pokeRound(RandomDamage, STAB * TypeEffectiveness * Burn * ItemModifier)
 </code></pre>
-<h2>Tera STAB Logic and Defensive Immunities</h2>
+<h2 id="tera-stab-logic-and-defensive-immunities">Tera STAB Logic and Defensive Immunities</h2>
 <p>The introduction of Terastallization in Generation 9 altered Same Type Attack Bonus (STAB) calculations:</p>
 <ul>
 <li><strong>Standard Match:</strong> If an attack shares a native type: <code>STAB = 1.5x</code> (6,144 / 4,096).</li>
@@ -117,12 +302,12 @@ FinalDamage = pokeRound(RandomDamage, STAB * TypeEffectiveness * Burn * ItemModi
 <li><strong>Earth Eater / Volt Absorb / Water Absorb:</strong> Sets damage scalar to <code>0.0x</code> while returning positive fractional health.</li>
 <li><strong>Item Offense:</strong> Life Orb applies a direct <code>pokeRound</code> step with <code>5,324 / 4,096</code> (~1.2998x, avoiding direct 1.3000x float precision bugs).</li>
 </ul>
-<h2>4-Move Offensive Coverage Combinations</h2>
+<h2 id="4-move-offensive-coverage-combinations">4-Move Offensive Coverage Combinations</h2>
 <p>Evaluating multi-type offensive efficacy requires computing the maximum effectiveness multiplier against all 18 defensive type configurations:</p>
 <pre><code>CoverageScore = Sum(Max(Effectiveness(Move_1, DefType_k), ..., Effectiveness(Move_n, DefType_k))) for k in 1..18
 </code></pre>
 <p>Evaluating all valid four-move loadouts across 18 base types requires processing 171 distinct two-type interaction pairings and 3,060 unique three-type permutations in milliseconds to surface zero-resist coverage windows.</p>
-<h2>Gen 9 Capture Mechanics &amp; Critical Captures</h2>
+<h2 id="gen-9-capture-mechanics-amp-critical-captures">Gen 9 Capture Mechanics &amp; Critical Captures</h2>
 <p>The core capture calculation requires determining modified rate <code>a</code> and shake probability <code>b</code>:</p>
 <pre><code>a = floor(((3 * MaxHP - 2 * CurrentHP) * CatchRate * BallMultiplier) / (3 * MaxHP)) * StatusModifier
 b = floor(65536 / ((255 / a) ^ 0.1875))
@@ -133,9 +318,9 @@ ccMultiplier = 0 (if ccCount &lt; 30), 0.5 (31-150), 1.0 (151-300), 1.5 (301-450
 CriticalCaptureOdds = floor(a * ccMultiplier) / 6
 </code></pre>
 <p>A critical capture requires only a single shake evaluation check against <code>b</code>, dramatically compressing capture failure loops for rare encounters.</p>
-<h1>Automation &amp; Economy Ratios (DSP Proliferators, Stardew 1.6 &amp; Roblox Value Multipliers)</h1>
+<h1 id="automation-amp-economy-ratios-dsp-proliferators-stardew-1-6-amp-roblox-value-multipliers">Automation &amp; Economy Ratios (DSP Proliferators, Stardew 1.6 &amp; Roblox Value Multipliers)</h1>
 <p>Simulations and virtual exchange systems depend on strict linear optimization. Floating-point imprecision or unoptimized production pipelines degrade gameplay efficiency.</p>
-<h2>Dyson Sphere Program: Proliferator Mk.I–III Optimization</h2>
+<h2 id="dyson-sphere-program-proliferator-mk-i-iii-optimization">Dyson Sphere Program: Proliferator Mk.I–III Optimization</h2>
 <p>In <em>Dyson Sphere Program</em>, spraying raw components with Proliferators introduces a trade-off between &quot;Extra Products&quot; and &quot;Production Speedup&quot; across 189 distinct base recipes:</p>
 <pre><code>Extra Products Mode:
   Effective Output Rate = Base Output Rate * (1 + ExtraProductBonus)
@@ -156,7 +341,7 @@ Production Speedup Mode:
 <pre><code>Material Efficiency Index (MEI) = Output Product Value / Total Intermediate Ingredients
 </code></pre>
 <p>When building deep supply chains like Carrier Rockets or Quantum Chips, compounding Extra Products across 5 intermediary stages yields <code>1.25^5 = 3.0517x</code> total component yield from identical base ores, offsetting energy penalties once Dyson Swarm or Dark Fog power arrays come online.</p>
-<h2>Stardew Valley 1.6: Artisan Value vs Time-Decay Economics</h2>
+<h2 id="stardew-valley-1-6-artisan-value-vs-time-decay-economics">Stardew Valley 1.6: Artisan Value vs Time-Decay Economics</h2>
 <p>The v1.6 update introduces the Dehydrator alongside traditional Kegs and Preserve Jars, restructuring crop processing efficiency:</p>
 <pre><code>Preserve Jar Price = (2 * BaseCropValue) + 50     [Processing Time: 4,000 in-game minutes (~2.8 days)]
 Keg Price (Fruits)  = 3 * BaseCropValue            [Processing Time: 10,000 in-game minutes (~7 days)]
@@ -194,25 +379,25 @@ DifferenceRatio = ((TotalOfferValue_YourSide - TotalOfferValue_TheirSide) / Tota
 <pre><code>-10.0% &lt;= DifferenceRatio &lt;= +10.0%
 </code></pre>
 <p>Trades exceeding <code>+10.0%</code> resolve as <strong>Win (W)</strong>; those descending past <code>-10.0%</code> flag as <strong>Lose (L)</strong>. A distinct &quot;Happy Values&quot; threshold permits customizable qualitative adjustments for subjective aesthetic demand.</p>
-<h3>Murder Mystery 2 (MM2) Stability Scoring</h3>
+<h3 id="murder-mystery-2-mm2-stability-scoring">Murder Mystery 2 (MM2) Stability Scoring</h3>
 <p>In the <a href="https://gamingcalculators.com/mm2/">MM2 Trade Checker</a>, 1,429 weapons are evaluated using dual-tier indexing:</p>
 <pre><code>TotalValue = Sum(ItemValue_n)
 LiquidityIndex = (Sum(ItemValue_n * (DemandRating_n / 10)) / TotalValue) * StabilityFactor
 </code></pre>
 <p>Where <code>DemandRating</code> is scored on a linear <code>1–10</code> index and <code>StabilityFactor</code> tracks status (<code>Overpaying = 1.15</code>, <code>Stable = 1.0</code>, <code>Underpaid = 0.85</code>, <code>Fluctuating = 0.70</code>). Low-tier inventories automatically convert into standard Seer equivalents (<code>1 Seer = Base unit index</code>) to normalize parity.</p>
-<h3>Blox Fruits Anti-Exploit Guardrails</h3>
+<h3 id="blox-fruits-anti-exploit-guardrails">Blox Fruits Anti-Exploit Guardrails</h3>
 <p>In-game systems impose hard financial caps to prevent market manipulation. Trades reject if value disparities exceed game engine limits:</p>
 <pre><code>IsValidTrade = (Abs(TradeValue_SideA - TradeValue_SideB) / Max(TradeValue_SideA, TradeValue_SideB)) &lt;= 0.40
 </code></pre>
 <p>If the divergence exceeds 40%, the transaction cannot clear in-game, regardless of mutual consent.</p>
-<h3>Steal an Egg Multipliers</h3>
+<h3 id="steal-an-egg-multipliers">Steal an Egg Multipliers</h3>
 <p>Recent collection frameworks deploy compounding multiplicative stacking:</p>
 <pre><code>MultiplierTotal = Base * Product(MutationMultiplier_i)
 </code></pre>
 <p>Where specific mutations combine multiplicatively rather than additively: <code>Rainbow (3.5x) * Aurora (3.2x) = 11.2x base hatch gain</code>, bypassing standard linear progression curves.</p>
-<h1>Zero-Download Hardware Detection &amp; String Validation</h1>
+<h1 id="zero-download-hardware-detection-amp-string-validation">Zero-Download Hardware Detection &amp; String Validation</h1>
 <p>Historically, verifying system capability for modern titles required installing local hardware monitors. Modern web standards offer direct, secure access to system telemetry without executable binaries.</p>
-<h2>WebGL GPU and Concurrency Introspection</h2>
+<h2 id="webgl-gpu-and-concurrency-introspection">WebGL GPU and Concurrency Introspection</h2>
 <p>Modern web applications can interrogate device performance using standard graphics contexts:</p>
 <pre><code>function inspectClientHardware() {
   const canvas = document.createElement('canvas');
@@ -232,7 +417,7 @@ LiquidityIndex = (Sum(ItemValue_n * (DemandRating_n / 10)) / TotalValue) * Stabi
 }
 </code></pre>
 <p>This browser-level hardware probe runs instantaneously within tools like &quot;Can I Run It&quot; on the <a href="https://gamingcalculators.com/">GamingCalculators</a> hub. The parsed GPU string matches against an internal database of Vulkan and DirectX feature profiles, cross-referencing minimum requirements without exposing users to malware risks.</p>
-<h2>Client-Side Gamertag Validation Engines</h2>
+<h2 id="client-side-gamertag-validation-engines">Client-Side Gamertag Validation Engines</h2>
 <p>Gamertag generation requires reconciling complex naming constraints across modern gaming ecosystems. A high-performance string validation utility enforces specific regular expressions before suggesting tags:</p>
 <pre><code>// Discord Pomelo Standard (Gen 2 Handles)
 const DISCORD_POMELO_REGEX = /^(?!(?:.*\.){2})[a-z0-9_.]{2,32}$/;
@@ -253,7 +438,7 @@ function compressToAestheticHandle(rawString: string, maxLen: number): string {
 }
 </code></pre>
 <p>Using these client-side validations, the <a href="https://gamingcalculators.com/gamertag-generator/">Gamertag Generator</a> outputs valid, character-compliant handles across Xbox Live, Discord Pomelo, PlayStation Network, and Steam without round-trip network queries.</p>
-<h1>Static-First Architecture for Fast Game Databases (Astro + React 19 Islands + Edge R2 CDN)</h1>
+<h1 id="static-first-architecture-for-fast-game-databases-astro-react-19-islands-edge-r2-cdn">Static-First Architecture for Fast Game Databases (Astro + React 19 Islands + Edge R2 CDN)</h1>
 <p>High-traffic gaming resources experience extreme demand spikes during patch updates, title drops, and competitive tournaments. Traditional dynamic architectures (e.g., standard SSR with heavy database layers) frequently degrade under load. Modern architectures address this through static-first web patterns.</p>
 <pre><code>┌────────────────────────────────────────────────────────┐
 │           Cloudflare Edge Network &amp; R2 CDN             │
@@ -284,7 +469,7 @@ function compressToAestheticHandle(rawString: string, maxLen: number): string {
 │  └──────────────────────────────────────────────────┘  │
 └────────────────────────────────────────────────────────┘
 </code></pre>
-<h2>Static Architecture Implementation</h2>
+<h2 id="static-architecture-implementation">Static Architecture Implementation</h2>
 <ol>
 <li><strong>Astro Static Site Generation (SSG):</strong> Pages pre-render at build time into pure HTML and optimized Tailwind CSS. Content pages render with zero JavaScript overhead.</li>
 <li><strong>React 19 Island Hydration:</strong> Dynamic elements (such as the 18-slot trade grid or live stat calculations) load using explicit Astro hydration directives:</li>
@@ -296,7 +481,7 @@ function compressToAestheticHandle(rawString: string, maxLen: number): string {
 <li><strong>Daily Edge JSON Synchronization:</strong> Fast game databases bypass remote SQL latency during user sessions. Game items, value updates, and metadata sync daily into compressed static JSON files distributed globally across Cloudflare R2 and Workers Static Assets. The client engine fetches this dataset once, running high-frequency fuzzy searches and calculations locally in system memory.</li>
 </ol>
 <p>Additional platform documentation and guides are maintained across the <a href="https://gamingcalculators.com/wiki/">Game Wikis Hub</a> and <a href="https://gamingcalculators.com/blog/">Gaming Blog</a>.</p>
-<h1>Comprehensive Game Systems Calculation Reference</h1>
+<h1 id="comprehensive-game-systems-calculation-reference">Comprehensive Game Systems Calculation Reference</h1>
 <p>The following table summarizes core algorithms, critical inputs, and engine-level constraints implemented across browser-based gaming calculators:</p>
 <table>
 <thead>
@@ -358,7 +543,7 @@ function compressToAestheticHandle(rawString: string, maxLen: number): string {
 </tr>
 </tbody>
 </table>
-<h1>Quick Integration Checklist for Game Tool Builders</h1>
+<h1 id="quick-integration-checklist-for-game-tool-builders">Quick Integration Checklist for Game Tool Builders</h1>
 <p>For developers engineering performance-focused browser tools for gaming ecosystems:</p>
 <ol>
 <li><strong>Eliminate Server Roundtrips for Math:</strong> Never execute arithmetic pipelines via remote REST endpoints. Ship complete calculation logic in client-side TypeScript modules for instant execution.</li>
@@ -368,15 +553,21 @@ function compressToAestheticHandle(rawString: string, maxLen: number): string {
 <li><strong>Secure Hardware Identification:</strong> Avoid requiring desktop utilities (<code>.exe</code>, <code>.bat</code>) for simple spec verifications. Leverage native WebGL strings and browser APIs to determine hardware profiles safely within sandbox boundaries.</li>
 <li><strong>Deploy Native Mobile Responsive Tables:</strong> Verify that multi-column data structures, input fields, and calculation matrices render correctly on standard mobile viewports (375px to 414px) without horizontal page overflow.</li>
 </ol>
-<h1>Frequently Asked Questions</h1>
-<h2>Why do browser-based Pokémon calculators sometimes disagree with pure math calculations?</h2>
+<h1 id="frequently-asked-questions">Frequently Asked Questions</h1>
+<h2 id="why-do-browser-based-pok-mon-calculators-sometimes-disagree-with-pure-math-calculations">Why do browser-based Pokémon calculators sometimes disagree with pure math calculations?</h2>
 <p>Mainline Pokémon titles compute damage through a structured sequence of discrete 32-bit integer operations using the <code>pokeRound</code> method (a 4,096-step division multiplier), rather than continuous floating-point math. Calculators that use standard floating-point operations will periodically output damage figures that diverge from game memory by 1 to 3 HP, skewing critical survive or faint predictions.</p>
-<h2>How does Dyson Sphere Program's Proliferator Mk.III Extra Products create free resources?</h2>
+<h2 id="how-does-dyson-sphere-program-s-proliferator-mk-iii-extra-products-create-free-resources">How does Dyson Sphere Program's Proliferator Mk.III Extra Products create free resources?</h2>
 <p>Selecting &quot;Extra Products&quot; on a Proliferator Mk.III adds a direct 25% output bonus without consuming additional input ingredients, requiring only higher operational power. When cascaded through multi-step manufacturing chains, this bonus compounds exponentially ($1.25^n$), yielding up to three times the finished components from identical raw ore inputs.</p>
-<h2>What is the advantage of using WebGL for system requirement checks over desktop client downloads?</h2>
+<h2 id="what-is-the-advantage-of-using-webgl-for-system-requirement-checks-over-desktop-client-downloads">What is the advantage of using WebGL for system requirement checks over desktop client downloads?</h2>
 <p>Standard native installers (<code>.exe</code>) expose players to potential security vulnerabilities, credential scrapers, and bloatware. Querying the browser's native <code>WEBGL_debug_renderer_info</code> extension allows web tools to retrieve the active GPU model and execution profile instantly within the browser sandbox, providing accurate hardware verification with zero system access risks.</p>
-<h2>Why does a 40% value cap exist in trading systems like Blox Fruits?</h2>
+<h2 id="why-does-a-40-value-cap-exist-in-trading-systems-like-blox-fruits">Why does a 40% value cap exist in trading systems like Blox Fruits?</h2>
 <p>Value difference constraints are implemented by game developers to stabilize in-game economies. Restricting trade imbalances to a maximum 40% gap impedes illicit real-world trading (RWT), prevents exploit transfers from hijacked accounts, and protects inexperienced players from severe economic exploitation. Automated calculators flag these invalid trades before players commit resources in-game.</p>
 
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Open Gaming Math &amp; Browser Calculator Reference (2026)</span>
+  </footer>
 </body>
 </html>
